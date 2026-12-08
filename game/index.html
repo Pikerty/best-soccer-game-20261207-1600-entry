@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Boot FC — 5-a-side soccer</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="team home">
+      <span class="kit home-kit"></span>
+      <span class="team-name">GOLDEN BOOT</span>
+      <span class="score" id="score-home">0</span>
+    </div>
+    <div class="clock-box">
+      <div id="clock">00:00</div>
+      <div id="phase-label">MENU</div>
+    </div>
+    <div class="team away">
+      <span class="score" id="score-away">0</span>
+      <span class="team-name">RIVER CITY</span>
+      <span class="kit away-kit"></span>
+    </div>
+    <div class="meters">
+      <div class="meter">
+        <span class="meter-label">STAMINA</span>
+        <div class="bar"><div id="stamina-fill"></div></div>
+      </div>
+      <div class="meter" id="power-wrap">
+        <span class="meter-label">SHOT POWER</span>
+        <div class="bar"><div id="power-fill"></div></div>
+      </div>
+      <div class="hud-meta">
+        <span id="diff-label">Pro</span>
+        <span id="mute-label">Sound: ON (M)</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="pitch" width="1280" height="600"></canvas>
+
+    <div id="banner">
+      <div id="banner-text">KICK OFF</div>
+      <div id="banner-sub"></div>
+    </div>
+
+    <div id="menu" class="overlay show">
+      <div class="panel">
+        <h1>GOLDEN BOOT <span>FC</span></h1>
+        <p class="tagline">5-a-side soccer · 90 seconds, one winner. Shape the move, don't just chase the ball.</p>
+        <div class="diff-row">
+          <button type="button" data-diff="1">1 · Amateur</button>
+          <button type="button" data-diff="2" class="selected">2 · Pro</button>
+          <button type="button" data-diff="3">3 · Legend</button>
+        </div>
+        <button type="button" id="kickoff-btn" class="primary">KICK OFF</button>
+        <div class="controls-grid">
+          <div><b>WASD / Arrows</b><span>Move (nearest teammate)</span></div>
+          <div><b>Shift</b><span>Sprint (stamina)</span></div>
+          <div><b>Space / J</b><span>Pass</span></div>
+          <div><b>Hold X / K / Mouse</b><span>Charge shot, release to shoot</span></div>
+          <div><b>C / L</b><span>Tackle · slide with Shift</span></div>
+          <div><b>Mouse</b><span>Aim passes and shots</span></div>
+          <div><b>Q</b><span>Switch player</span></div>
+          <div><b>P · R · M</b><span>Pause · Restart · Mute</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fulltime" class="overlay">
+      <div class="panel">
+        <h2>FULL TIME</h2>
+        <div id="final-score">GBF 0 – 0 RIV</div>
+        <div id="final-winner">HONOURS EVEN</div>
+        <div id="final-stats">Shots 0–0 · Possession 50%–50%</div>
+        <button type="button" id="rematch-btn" class="primary">REMATCH</button>
+      </div>
+    </div>
+
+    <div id="paused" class="overlay">
+      <div class="panel small">
+        <h2>PAUSED</h2>
+        <button type="button" id="resume-btn" class="primary">RESUME</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="help">
+    <span><b>Move</b> WASD/Arrows</span>
+    <span><b>Sprint</b> Shift</span>
+    <span><b>Pass</b> Space/J</span>
+    <span><b>Shoot</b> hold X/K or mouse</span>
+    <span><b>Tackle</b> C/L (slide: Shift+C)</span>
+    <span><b>Aim</b> mouse</span>
+    <span><b>Switch</b> Q</span>
+    <span><b>Pause</b> P</span>
+    <span><b>Restart</b> R</span>
+    <span><b>Mute</b> M</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

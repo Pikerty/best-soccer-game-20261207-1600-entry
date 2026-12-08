@@ -1,0 +1,383 @@
+/* Golden Boot FC page chrome: scoreboard HUD, overlays, banners, help strip. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #0b141d;
+  color: #f2f6f9;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app {
+  width: 1280px;
+  margin: 0 auto;
+  padding: 6px 0 4px;
+}
+
+/* ---------- scoreboard HUD ---------- */
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 62px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, #162636, #0e1b29);
+  border: 1px solid #27435e;
+  border-radius: 10px 10px 0 0;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 240px;
+}
+
+.team.away {
+  justify-content: flex-end;
+}
+
+.kit {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  flex: none;
+}
+
+.home-kit {
+  background: radial-gradient(circle at 35% 32%, #ffd94d, #f5b81e 60%, #c98f0a);
+}
+
+.away-kit {
+  background: radial-gradient(circle at 35% 32%, #4fd8de, #17a2a8 60%, #0f7a80);
+}
+
+.team-name {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 17px;
+}
+
+.score {
+  font-size: 30px;
+  font-weight: 900;
+  min-width: 34px;
+  text-align: center;
+  color: #ffd94d;
+}
+
+.clock-box {
+  text-align: center;
+  padding: 2px 16px;
+  background: #08121d;
+  border: 1px solid #27435e;
+  border-radius: 8px;
+}
+
+#clock {
+  font-size: 26px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+#phase-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #9fc3dd;
+  margin-top: 2px;
+}
+
+.meters {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meter-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #9fc3dd;
+}
+
+.bar {
+  width: 104px;
+  height: 10px;
+  background: #08121d;
+  border: 1px solid #27435e;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#stamina-fill,
+#power-fill {
+  height: 100%;
+  width: 100%;
+  background: #ffd94d;
+  transition: width 0.08s linear;
+}
+
+#power-fill {
+  width: 0;
+}
+
+#power-wrap {
+  opacity: 0.45;
+}
+
+#power-wrap.active {
+  opacity: 1;
+}
+
+.hud-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  color: #9fc3dd;
+  line-height: 1.35;
+  text-align: right;
+}
+
+/* ---------- stage, canvas, overlays ---------- */
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 600px;
+  background: #14202e;
+}
+
+#pitch {
+  display: block;
+  width: 1280px;
+  height: 600px;
+}
+
+#banner {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%) scale(0.92);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 5;
+}
+
+#banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#banner-text {
+  font-size: 84px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ffd94d;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 0 34px rgba(245, 184, 30, 0.55);
+  -webkit-text-stroke: 2px rgba(20, 20, 28, 0.85);
+}
+
+#banner-sub {
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+#banner.pop #banner-text {
+  animation: banner-pop 0.35s ease;
+}
+
+@keyframes banner-pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 14, 22, 0.55);
+  z-index: 6;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+#fulltime {
+  background: rgba(6, 14, 22, 0.34);
+}
+
+#fulltime .panel {
+  width: 540px;
+  padding: 22px 30px 20px;
+}
+
+.panel {
+  width: 620px;
+  padding: 26px 34px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(18, 34, 50, 0.97), rgba(10, 22, 34, 0.97));
+  border: 1px solid #3a5f82;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.panel.small {
+  width: 320px;
+}
+
+.panel h1 {
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #ffd94d;
+}
+
+.panel h1 span {
+  color: #4fd8de;
+}
+
+.panel h2 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffd94d;
+}
+
+.tagline {
+  margin: 8px 0 16px;
+  color: #c7dcec;
+  font-size: 14.5px;
+}
+
+.diff-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #3a5f82;
+  background: #122636;
+  color: #d9ecf7;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #1a3650;
+}
+
+button.selected {
+  background: #f5b81e;
+  border-color: #ffd94d;
+  color: #1c1c22;
+}
+
+button.primary {
+  display: block;
+  margin: 6px auto 4px;
+  padding: 13px 44px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #ffd94d, #f5b81e);
+  border-color: #ffe27a;
+  color: #1c1c22;
+}
+
+button.primary:hover {
+  background: linear-gradient(180deg, #ffe27a, #ffc61a);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 22px;
+  margin-top: 16px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.controls-grid div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dashed rgba(159, 195, 221, 0.25);
+  padding-bottom: 4px;
+}
+
+.controls-grid b {
+  color: #ffd94d;
+  white-space: nowrap;
+}
+
+.controls-grid span {
+  color: #c7dcec;
+  text-align: right;
+}
+
+#final-score {
+  font-size: 52px;
+  font-weight: 900;
+  margin: 10px 0 2px;
+}
+
+#final-winner {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #4fd8de;
+}
+
+#final-stats {
+  margin: 10px 0 16px;
+  color: #c7dcec;
+  font-size: 14.5px;
+}
+
+/* ---------- help strip ---------- */
+
+#help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: center;
+  padding: 8px 10px;
+  background: #0e1b29;
+  border: 1px solid #27435e;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  font-size: 12.5px;
+  color: #9fc3dd;
+}
+
+#help b {
+  color: #f2f6f9;
+}
